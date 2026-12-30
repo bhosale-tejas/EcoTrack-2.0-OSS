@@ -11,6 +11,7 @@
   <packaging>pom</packaging>
   <properties>
     <java.version>21</java.version>
+    <rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
   </properties>
   <dependencyManagement>
     <dependencies>

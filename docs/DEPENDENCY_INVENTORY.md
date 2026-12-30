@@ -16,7 +16,7 @@ Generated from ten local Spring Boot archives matched by digest to the Maven cac
 | Maven runtime | com.nimbusds:lang-tag | 1.7 | The Apache Software License, Version 2.0 |
 | Maven runtime | com.nimbusds:nimbus-jose-jwt | 10.4 | The Apache Software License, Version 2.0 |
 | Maven runtime | com.nimbusds:oauth2-oidc-sdk | 11.26.1 | Apache License, version 2.0 |
-| Maven runtime | com.rabbitmq:amqp-client | 5.27.1 | AL 2.0 / GPL v2 / MPL 2.0 |
+| Maven runtime | com.rabbitmq:amqp-client | 5.39.0 | AL 2.0 / GPL v2 / MPL 2.0 |
 | Maven runtime | com.zaxxer:HikariCP | 7.0.2 | The Apache Software License, Version 2.0 |
 | Maven runtime | commons-codec:commons-codec | 1.19.0 | Apache-2.0 |
 | Maven runtime | commons-logging:commons-logging | 1.3.6 | Apache-2.0 |
@@ -68,7 +68,6 @@ Generated from ten local Spring Boot archives matched by digest to the Maven cac
 | Maven runtime | org.apache.tomcat.embed:tomcat-embed-core | 11.0.30 | Apache License, Version 2.0 |
 | Maven runtime | org.apache.tomcat.embed:tomcat-embed-el | 11.0.30 | Apache License, Version 2.0 |
 | Maven runtime | org.apache.tomcat.embed:tomcat-embed-websocket | 11.0.30 | Apache License, Version 2.0 |
-| Maven runtime | org.bouncycastle:bcprov-jdk18on | 1.83 | Bouncy Castle Licence |
 | Maven runtime | org.bouncycastle:bcprov-jdk18on | 1.85.2 | Bouncy Castle Licence |
 | Maven runtime | org.eclipse.angus:angus-activation | 2.0.3 | EDL 1.0 |
 | Maven runtime | org.eclipse.angus:angus-mail | 2.0.5 | EPL 2.0 / GPL2 w/ CPE / EDL 1.0 |

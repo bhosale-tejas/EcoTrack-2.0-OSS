@@ -29,3 +29,9 @@ The owner authorized consolidated MOD-02 through MOD-04 development. [Civic](CIV
 - Phase 5 completed locally under AD-001 through AD-013. The owner accepted the reviewed [database design](DATABASE_DESIGN.md) and [contracts](API_CONTRACTS.md) under D1–D3 and A1–A3. Approval of design does not authorize other modules.
 - Phase 8 initialized ten Spring applications. Phase 9 initialized four React portals. The clean local clone at 66f44b2 passed ten Java tests and five frontend tests using existing dependency caches.
 - Phase 10 verified the foundation probe and infrastructure in separate groups after simultaneous container startup exceeded available storage. Phase 11 added the integrated host and container workflow above.
+
+## Source preview dependency remediation
+
+The [Java review](OPEN_SOURCE_READINESS.md) supersedes the initial advisory status for this revision. GitHub's reviewed Maven feed returned zero matches for 146 runtime coordinates verified by digest across ten packages, including prior unchanged Gateway and EcoMate builds. Independent OSV verification remains pending.
+
+Java 21 Maven verification passed 78 tests across eight affected services plus four shared media tests. Three stability checks and the 199-operation design check passed. Maven's TLS trust failure required checksum-checked HTTPS downloads into the offline cache. An isolated broker startup exhausted storage, triggering Identity and Civic disk health failures and a key rotation temporary-file error. Those tests passed after reclaiming disposable build space. Live RabbitMQ regression and hosted CI remain pending.

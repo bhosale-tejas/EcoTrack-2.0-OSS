@@ -16,3 +16,9 @@ Only tracked source, build definitions, wrapper scripts, fixture resources, docu
 The [release notes](RELEASE_NOTES.md) describe focused checks and unresolved acceptance scenarios. Earlier commit IDs in engineering records are historical references. No previous branch, tag, commit or pull request is needed to build this snapshot. Development and testing do not establish public adoption, external review or program eligibility.
 
 Before publishing, enable and privately test [vulnerability reporting](../SECURITY.md), designate independent conduct contacts, inspect the exact source archive and verify the candidate with CI and native Windows setup. Retain the production lock. Live provider integrations, authoritative Indian factors, production security review and operational recovery remain separate release gates.
+
+## Java dependency review after the initial snapshot
+
+GitHub reviewed Maven advisories reproduced 16 distinct matches in the initial runtime inventory. Identity's bcprov-jdk18on 1.83 accounted for two critical, three high and one medium. RabbitMQ amqp-client 5.27.1 accounted for four high, five medium and one low. These are package matches. Application exploitability was not assessed.
+
+Identity now uses the Gateway's existing 1.85.2 version. The Spring Boot parent property selects amqp-client 5.39.0 for all eight messaging services. The advisory API returned zero matches for each replacement. Recheck before release with a fresh build directory because incremental packaging retained stale libraries during verification. Inspect BOOT-INF/lib in the packaged applications and run the workflow's independent OSV check. This review excludes build plugins and infrastructure images.
