@@ -1,0 +1,28 @@
+name: Security verification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/check-design.mjs && node --test scripts/windows/stack.test.mjs
+      - run: ./mvnw -B verify
+      - run: python3 scripts/audit-runtime.py
+      - working-directory: frontend
+        run: npm ci --ignore-scripts && npm audit --audit-level=high && npm test && npm run build
+      - run: python3 -m pip install jsonschema==4.25.1
+      - run: python3 scripts/test-stability.py && python3 scripts/check-media.py && python3 scripts/check-hardening.py

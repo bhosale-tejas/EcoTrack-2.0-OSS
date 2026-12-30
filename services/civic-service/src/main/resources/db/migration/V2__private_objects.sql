@@ -1,0 +1,3 @@
+ALTER TABLE evidence ADD COLUMN object_key VARCHAR(191) UNIQUE;
+ALTER TABLE evidence MODIFY COLUMN quarantine MEDIUMBLOB NULL;
+ALTER TABLE audit_log ADD COLUMN correlation_id VARCHAR(64);

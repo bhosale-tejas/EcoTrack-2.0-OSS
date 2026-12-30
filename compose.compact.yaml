@@ -1,0 +1,4 @@
+services:
+  rabbitmq:
+    image: ecotrack-rabbitmq-local:4.4.2
+    pull_policy: never

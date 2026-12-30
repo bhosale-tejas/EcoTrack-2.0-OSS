@@ -1,0 +1,5 @@
+CREATE TABLE admin_policy (
+ revision INT PRIMARY KEY, old_value INT NOT NULL, new_value INT NOT NULL,
+ actor BINARY(16) NOT NULL, reason VARCHAR(32) NOT NULL,
+ changed DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6) NOT NULL
+);

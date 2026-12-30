@@ -1,0 +1,44 @@
+.notices fieldset {
+  min-width: 0;
+}
+.notices nav,
+.notices form {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 0.8rem 0;
+}
+.notices article {
+  border-top: 1px solid #94b8a8;
+  padding: 0.8rem 0;
+  overflow-wrap: anywhere;
+}
+.notices h3 {
+  font-weight: 700;
+}
+.notices button:not(.action),
+.notices summary {
+  color: #075747;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0.5rem;
+}
+.notices button[aria-pressed="true"] {
+  background: #dcfce7;
+  border-radius: 0.5rem;
+  font-weight: 700;
+}
+.notices input:not([type="checkbox"]),
+.notices select,
+.notices textarea {
+  border: 1px solid #72998f;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+  display: block;
+  max-width: 100%;
+}
+.notices label {
+  min-width: 0;
+}

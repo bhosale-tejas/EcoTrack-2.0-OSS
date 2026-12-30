@@ -1,0 +1,44 @@
+CREATE TABLE reward_lock(id INT PRIMARY KEY);
+INSERT INTO reward_lock VALUES(1);
+CREATE TABLE receipt(owner_ref BINARY(16),request_id BINARY(16),digest CHAR(64) NOT NULL,result TEXT NOT NULL,created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),PRIMARY KEY(owner_ref,request_id));
+CREATE TABLE wallet(
+ id BINARY(16) PRIMARY KEY,citizen BINARY(16) NOT NULL UNIQUE,
+ balance BIGINT NOT NULL DEFAULT 0 CHECK(balance>=0),lifetime_xp BIGINT NOT NULL DEFAULT 0 CHECK(lifetime_xp>=0),
+ alias_name VARCHAR(64) NOT NULL UNIQUE,listed BOOLEAN NOT NULL DEFAULT FALSE,held BOOLEAN NOT NULL DEFAULT FALSE
+);
+CREATE TABLE policy(
+ id BINARY(16) PRIMARY KEY,revision INT NOT NULL UNIQUE,closure_xp INT NOT NULL,closure_points INT NOT NULL,
+ carbon_xp INT NOT NULL,daily_cap INT NOT NULL,expiry_days INT NOT NULL,
+ actor BINARY(16),reason VARCHAR(191) NOT NULL,created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6)
+);
+INSERT INTO policy(id,revision,closure_xp,closure_points,carbon_xp,daily_cap,expiry_days,reason)
+ VALUES(X'00000000000000000000000000000001',1,50,10,10,50,90,'Local policy');
+CREATE TABLE inbox(event_id BINARY(16) PRIMARY KEY,source_key VARCHAR(191) NOT NULL,outcome VARCHAR(32) NOT NULL,received DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6));
+CREATE TABLE rejected(digest CHAR(64) PRIMARY KEY,attempts INT NOT NULL,payload TEXT,reason VARCHAR(64) NOT NULL);
+CREATE TABLE ledger(
+ id BINARY(16) PRIMARY KEY,wallet_id BINARY(16) NOT NULL,policy_id BINARY(16) NOT NULL,source_key VARCHAR(191) NOT NULL UNIQUE,
+ kind VARCHAR(32) NOT NULL,points BIGINT NOT NULL,xp BIGINT NOT NULL,expires DATETIME(6),actor BINARY(16),reason VARCHAR(191) NOT NULL,
+ created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),FOREIGN KEY(wallet_id) REFERENCES wallet(id),FOREIGN KEY(policy_id) REFERENCES policy(id)
+);
+CREATE INDEX wallet_history ON ledger(wallet_id,created_at);
+CREATE TABLE lot(ledger_id BINARY(16) PRIMARY KEY,remaining INT NOT NULL CHECK(remaining>=0),FOREIGN KEY(ledger_id) REFERENCES ledger(id));
+CREATE TABLE allocation(debit BINARY(16),credit BINARY(16),amount INT NOT NULL CHECK(amount>0),PRIMARY KEY(debit,credit),FOREIGN KEY(debit) REFERENCES ledger(id),FOREIGN KEY(credit) REFERENCES lot(ledger_id));
+CREATE TABLE achievement(id BINARY(16) PRIMARY KEY,kind VARCHAR(32),title VARCHAR(191),threshold INT NOT NULL);
+INSERT INTO achievement VALUES
+ (X'00000000000000000000000000000001','badge','First action',1),
+ (X'00000000000000000000000000000002','achievement','Century of XP',100),
+ (X'00000000000000000000000000000003','challenge','Three verified closures this month',3);
+CREATE TABLE reward_item(id BINARY(16) PRIMARY KEY,title VARCHAR(191) NOT NULL,cost INT NOT NULL CHECK(cost>0),stock INT NOT NULL CHECK(stock>=0),funding DECIMAL(19,2) NOT NULL CHECK(funding>=0),expires DATETIME(6) NOT NULL);
+INSERT INTO reward_item VALUES(X'00000000000000000000000000000001','Simulated refill coupon',10,100,100.00,'2099-01-01');
+CREATE TABLE redemption(
+ id BINARY(16) PRIMARY KEY,wallet_id BINARY(16) NOT NULL,reward_item_id BINARY(16) NOT NULL,ledger_id BINARY(16) UNIQUE NOT NULL,
+ quantity INT NOT NULL,state VARCHAR(24) NOT NULL,fulfillment_ref VARCHAR(100),expires DATETIME(6) NOT NULL,
+ FOREIGN KEY(wallet_id) REFERENCES wallet(id),FOREIGN KEY(reward_item_id) REFERENCES reward_item(id),FOREIGN KEY(ledger_id) REFERENCES ledger(id)
+);
+CREATE TABLE coupon(id BINARY(16) PRIMARY KEY,wallet_id BINARY(16) NOT NULL,award_id BINARY(16) UNIQUE NOT NULL,digest CHAR(64) UNIQUE,expires DATETIME(6) NOT NULL,revealed DATETIME(6),FOREIGN KEY(wallet_id) REFERENCES wallet(id),FOREIGN KEY(award_id) REFERENCES ledger(id));
+CREATE TABLE fraud_case(id BINARY(16) PRIMARY KEY,wallet_id BINARY(16) NOT NULL,reason VARCHAR(191) NOT NULL,reviewer BINARY(16) NOT NULL,decision VARCHAR(24) NOT NULL,created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),FOREIGN KEY(wallet_id) REFERENCES wallet(id));
+CREATE TABLE reward_audit(id BIGINT AUTO_INCREMENT PRIMARY KEY,actor BINARY(16),target BINARY(16),operation VARCHAR(40),reason VARCHAR(191),created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6));
+CREATE TABLE outbox(id BINARY(16) PRIMARY KEY,aggregate_ref BINARY(16) NOT NULL,sequence_no BIGINT NOT NULL,
+ event_type VARCHAR(96) NOT NULL,payload TEXT NOT NULL,correlation_id VARCHAR(64) NOT NULL,
+ created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),sent_at DATETIME(6),attempts INT DEFAULT 0 NOT NULL,
+ retry_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),UNIQUE(aggregate_ref,sequence_no));

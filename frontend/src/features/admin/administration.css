@@ -1,0 +1,51 @@
+.oversight fieldset,
+.oversight label {
+  min-width: 0;
+}
+.oversight form {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: end;
+  margin: 1rem 0;
+}
+.oversight article {
+  overflow-wrap: anywhere;
+  border-block: 1px solid #9cb8ad;
+  padding: 1rem 0;
+}
+.oversight input,
+.oversight select {
+  display: block;
+  max-width: 100%;
+  border: 1px solid #71988f;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+.oversight table {
+  width: 100%;
+  text-align: left;
+  table-layout: fixed;
+  margin-top: 0.8rem;
+}
+.oversight td,
+.oversight th {
+  padding: 0.45rem;
+  border-bottom: 1px solid #d6e7de;
+}
+.oversight meter {
+  max-width: 80%;
+  accent-color: #047857;
+}
+.oversight button:not(.action) {
+  text-decoration: underline;
+  color: #075747;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+.oversight h3 {
+  font-weight: 700;
+}
+.oversight fieldset > div {
+  margin-top: 1rem;
+}

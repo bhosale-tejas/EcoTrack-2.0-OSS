@@ -1,0 +1,15 @@
+CREATE TABLE analytics_lock(id INT PRIMARY KEY);
+INSERT INTO analytics_lock VALUES(1);
+CREATE TABLE receipt(owner_ref BINARY(16),request_id BINARY(16),digest CHAR(64) NOT NULL,result TEXT NOT NULL,created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),PRIMARY KEY(owner_ref,request_id));
+CREATE TABLE metric_definition(name VARCHAR(40) PRIMARY KEY,revision INT NOT NULL,scope_name VARCHAR(40) NOT NULL);
+INSERT INTO metric_definition VALUES ('hotspots',1,'civic'),('trends',1,'civic'),('performance',1,'civic'),('assignments',1,'civic'),('escalations',1,'civic'),('captures',1,'finance'),('grants',1,'activity'),('redemptions',1,'activity');
+CREATE TABLE checkpoint(event_id BINARY(16) PRIMARY KEY,stream_key VARCHAR(80) NOT NULL,source_key VARCHAR(140) UNIQUE NOT NULL,position_no BIGINT NOT NULL,received DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6));
+CREATE TABLE projection(event_id BINARY(16) NOT NULL,metric VARCHAR(40) NOT NULL,bucket DATE NOT NULL,dimension_key VARCHAR(70) NOT NULL,amount DECIMAL(22,2) NOT NULL,PRIMARY KEY(event_id,metric),FOREIGN KEY(metric) REFERENCES metric_definition(name),FOREIGN KEY(event_id) REFERENCES checkpoint(event_id));
+CREATE INDEX projection_range ON projection(metric,bucket,dimension_key);
+CREATE TABLE freshness(id INT PRIMARY KEY,started DATETIME(6) NOT NULL,checked DATETIME(6));
+CREATE TABLE rejection(digest CHAR(64) PRIMARY KEY,received DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6));
+CREATE TABLE report(id BINARY(16) PRIMARY KEY,requester BINARY(16) NOT NULL,metric VARCHAR(40) NOT NULL,filters VARCHAR(255) NOT NULL,created DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6),FOREIGN KEY(metric) REFERENCES metric_definition(name));
+CREATE TABLE export_job(id BINARY(16) PRIMARY KEY,report_id BINARY(16) NOT NULL,content MEDIUMTEXT NOT NULL,expires DATETIME(6) NOT NULL,FOREIGN KEY(report_id) REFERENCES report(id));
+CREATE TABLE analytics_policy(revision INT PRIMARY KEY,minutes_valid INT NOT NULL);
+INSERT INTO analytics_policy VALUES(1,15);
+CREATE TABLE change_log(seq BIGINT AUTO_INCREMENT PRIMARY KEY,actor BINARY(16) NOT NULL,operation VARCHAR(50) NOT NULL,reason VARCHAR(40) NOT NULL,prior_value VARCHAR(100) NOT NULL,next_value VARCHAR(100) NOT NULL,changed DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6));

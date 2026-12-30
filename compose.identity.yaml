@@ -1,0 +1,18 @@
+# Local host processes connect only over loopback. Use a fresh Compose project.
+services:
+  mysql:
+    environment:
+      MYSQL_DATABASE: ecotrack_identity
+      MYSQL_USER: identity_dev
+    ports: ["127.0.0.1:13306:3306"]
+    networks: [identity_dev]
+    healthcheck:
+      test: ["CMD-SHELL","MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -uidentity_dev ecotrack_identity -e 'SELECT 1'"]
+  redis:
+    ports: ["127.0.0.1:16379:6379"]
+    networks: [identity_dev]
+  rabbitmq:
+    ports: ["127.0.0.1:15673:5672"]
+    networks: [identity_dev]
+networks:
+  identity_dev: {}

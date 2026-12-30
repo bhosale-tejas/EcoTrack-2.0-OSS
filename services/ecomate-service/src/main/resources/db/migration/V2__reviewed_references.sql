@@ -1,0 +1,4 @@
+ALTER TABLE knowledge ADD COLUMN topic VARCHAR(32) DEFAULT 'PAPER' NOT NULL;
+ALTER TABLE knowledge ADD COLUMN locale VARCHAR(8) DEFAULT 'en' NOT NULL;
+INSERT INTO knowledge(id,source_uri,revision,body,checksum,published,topic,locale) VALUES(X'00000000000000000000000000000007','docs/ECOMATE.md?lang=hi#materials' ,1,'इकोमेट कागज और गत्ते को एक समूह मानता है। स्थानीय पुनर्चक्रण के नियम अलग हो सकते हैं।','e5e5da881da5fa7e13008c6f1ba93a803be82458c3299dad7cf85721097c8d3f',CURRENT_TIMESTAMP,'PAPER','hi');
+INSERT INTO knowledge(id,source_uri,revision,body,checksum,published,topic,locale) VALUES(X'00000000000000000000000000000008','docs/ECOMATE.md?lang=mr#materials' ,1,'इकोमेट कागद आणि पुठ्ठा एकाच गटात मोजते. स्थानिक पुनर्वापराचे नियम वेगळे असू शकतात.','896de0a74c15f39dab170b9638febb195e222e6234e2e125ea852bd5ecbe1b4c',CURRENT_TIMESTAMP,'PAPER','mr');

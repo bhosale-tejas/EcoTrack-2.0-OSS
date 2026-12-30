@@ -1,0 +1,3 @@
+ALTER TABLE delivery ADD COLUMN provider VARCHAR(12) NOT NULL DEFAULT 'LOCAL';
+ALTER TABLE delivery ADD COLUMN subscription_ref BINARY(16);
+ALTER TABLE delivery ADD COLUMN outcome VARCHAR(32);

@@ -1,0 +1,18 @@
+# Overlay for compose.yaml + compose.identity.yaml. Java and Vite run on the host.
+services:
+  mysql:
+    volumes: ["windows_mysql:/var/lib/mysql"]
+  redis:
+    volumes: ["windows_redis:/data"]
+  rabbitmq:
+    hostname: ecotrack-broker
+    environment:
+      RABBITMQ_DEFAULT_USER: stack_init
+    volumes: ["windows_broker:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      retries: 24
+volumes:
+  windows_mysql:
+  windows_redis:
+  windows_broker:
